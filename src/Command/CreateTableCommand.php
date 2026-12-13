@@ -1316,7 +1316,7 @@ HELP
             }
         }
 
-        if (empty($indexesToAdd)) {
+        if ($indexesToAdd === []) {
             return;
         }
 
@@ -1340,7 +1340,7 @@ HELP
             );
 
             if ($unique) {
-                $this->createUniqueIndexAfterMerge($entityManager, $io, $sql, (string) $indexName, $columns);
+                $this->createUniqueIndexAfterMerge($entityManager, $io, $sql, (string) $indexName, array_values($columns));
 
                 continue;
             }
