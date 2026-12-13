@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 4.0.1](#to-401)
 - [To 4.0.0](#to-400)
   - [Before you upgrade](#before-you-upgrade)
   - [Notification channels (implementors)](#notification-channels-implementors)
@@ -158,6 +159,14 @@
   - [Troubleshooting](#troubleshooting-14)
 
 ## Unreleased
+
+## To 4.0.1
+
+From **4.0.0**:
+
+```bash
+composer update nowo-tech/performance-bundle
+```
 
 ## To 4.0.0
 
