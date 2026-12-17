@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/performance-bundle`  
-**Last audited**: 2026-11-18
+**Last audited**: 2026-12-17
 
 This file proves that **every production source artifact** under `src/` is referenced by the baseline specification. Test-only files under `tests/` and demo trees are out of Packagist scope unless promoted in the spec.
 
@@ -16,6 +16,7 @@ This file proves that **every production source artifact** under `src/` is refer
 | `DependencyInjection/Compiler/QueryTrackingMiddlewarePass.php` | DBAL middleware registration | FR-DBAL-001 |
 | `DependencyInjection/Compiler/TableNamePass.php` | Dynamic table name params | FR-DBAL-002 |
 | `DependencyInjection/Compiler/NotificationChannelsPass.php` | Notification channel tagging | FR-NOTIF-001 |
+| `DependencyInjection/Compiler/RemovedNotificationChannelPass.php` | Refuses at container build any channel still written for the removed `NotificationChannelInterface` (4.0) | FR-NOTIF-001, FR-ARCH-001 |
 | `DependencyInjection/Compiler/TwigPathsPass.php` | Twig namespace; app overrides under templates/bundles win (REQ-TWIG-001) | FR-TWIG-003 |
 | `Command/CheckDependenciesCommand.php` | CLI dependency check | FR-CLI-001 |
 | `Command/CreateTableCommand.php` | CLI create aggregates table | FR-CLI-001 |
@@ -61,7 +62,6 @@ This file proves that **every production source artifact** under `src/` is refer
 | `Event/AfterRecordReviewedEvent.php` | Review lifecycle | FR-EVT-001 |
 | `Event/BeforeRecordsClearedEvent.php` | Bulk clear lifecycle | FR-EVT-001 |
 | `Event/AfterRecordsClearedEvent.php` | Bulk clear lifecycle | FR-EVT-001 |
-| `Notification/NotificationChannelInterface.php` | Alert channel contract | FR-NOTIF-001 |
 | `Notification/PerformanceAlert.php` | Alert payload | FR-NOTIF-001 |
 | `Notification/RouteMetricsNotificationChannelInterface.php` | Channel receiving a framework-free `RouteMetricsSnapshot` (3.17) | FR-NOTIF-001 |
 | `Notification/Channel/EmailNotificationChannel.php` | Email alerts | FR-NOTIF-002 |
@@ -74,7 +74,6 @@ This file proves that **every production source artifact** under `src/` is refer
 | `Form/DeleteRecordsByFilterType.php` | Delete by filter | FR-FORM-001 |
 | `Form/ClearPerformanceDataType.php` | Clear all aggregates | FR-FORM-001 |
 | `Form/PurgeAccessRecordsType.php` | Purge access records | FR-FORM-001 |
-| `Form/ChartFiltersType.php` | Client-side filters of the trends chart (never submitted) | FR-FORM-001, FR-DASH-002 |
 | `Model/RecordFilters.php` | Filter model | FR-MDL-001 |
 | `Model/StatisticsEnvFilter.php` | Statistics filter model | FR-MDL-001 |
 | `Model/RouteDataWithAggregates.php` | Dashboard row DTO | FR-MDL-001 |
@@ -82,10 +81,11 @@ This file proves that **every production source artifact** under `src/` is refer
 | `Model/DeleteRecordsByFilterRequest.php` | Delete-by-filter DTO | FR-MDL-001 |
 | `Model/PurgeAccessRecordsRequest.php` | Purge request DTO | FR-MDL-001 |
 | `Model/RouteMetricsSnapshot.php` | Immutable framework-free copy of a route row + recorded metrics (3.17) | FR-EVT-001, FR-NOTIF-001 |
-| `Helper/LogHelper.php` | Conditional logging | FR-SVC-005 |
 | `Helper/DbalSchemaNameHelper.php` | DBAL schema asset names without deprecated APIs | FR-DBAL-002 |
 | `Service/MetricsEntityManagerFactory.php` | Private entity manager the bundle records metrics with (3.16) | FR-SVC-001, FR-WORKER-001 |
 | `Service/RouteDataDeduplicator.php` | Merges duplicate routes (group locked, review and flags kept) before `uniq_route_env_name` is created (3.18) | FR-CONC-001, FR-CLI-001 |
+| `Service/RouteDataWriterInterface.php` | Writes a `routes_data` row by id through the private entity manager (4.0, REQ-ARCH-001 rules 1, 3, 6) | FR-CONC-001, FR-ARCH-001 |
+| `Service/RouteDataWriter.php` | Default writer: fresh private entity manager per call, application manager never flushed | FR-CONC-001, FR-ARCH-001 |
 | `Concurrency/WriteConflictException.php` | 409 answer of a dashboard write lock conflict (`CONFLICT_001` / `CONFLICT_002`) | FR-CONC-001, FR-DASH-001 |
 | `Concurrency/WriteConflictMapper.php` | Maps lock conflicts to that answer with the host's conflict policy | FR-CONC-001, FR-DASH-001 |
 | `Service/SensitiveDataRedactor.php` | Redacts secrets from stored query strings, referers and route parameters | FR-SVC-001, FR-SEC-002 |
@@ -99,10 +99,6 @@ This file proves that **every production source artifact** under `src/` is refer
 | `Ui/PerformancePages.php` | UiKit page plumbing (layout, per-page templates, legacy bridge) | FR-UI-003 |
 | `Ui/PerformancePageFactory.php` | UiKit view models of the dashboard pages | FR-UI-003 |
 | `Ui/PerformanceAreaNav.php` | Area navigation provider (`nowo_ui_area_nav('performance')`) | FR-UI-003 |
-| `Twig/Component/ChartsComponent.php` | UX Charts component | FR-TWIG-002 |
-| `Twig/Component/FiltersComponent.php` | UX Filters component | FR-TWIG-002 |
-| `Twig/Component/RoutesTableComponent.php` | UX Routes table component | FR-TWIG-002 |
-| `Twig/Component/StatisticsComponent.php` | UX Statistics component | FR-TWIG-002 |
 
 ## Symfony config (`src/Resources/config/`)
 
@@ -110,7 +106,6 @@ This file proves that **every production source artifact** under `src/` is refer
 | --- | --- | --- |
 | `services.yaml` | Service wiring | FR-DI-001 |
 | `routes.yaml` | Dashboard routes | FR-DI-001 |
-| `services_twig_component.yaml` | UX component services | FR-DI-001, FR-TWIG-002 |
 
 ## Translations (`src/Resources/translations/`)
 
@@ -138,12 +133,10 @@ This file proves that **every production source artifact** under `src/` is refer
 | `Performance/diagnose.html.twig` | Diagnose page (UiKit `page/show`) | FR-DASH-002, FR-UI-003 |
 | `Performance/access_records.html.twig` | Access records list (UiKit `page/list`) | FR-DASH-002, FR-UI-003 |
 | `Performance/access_statistics.html.twig` | Temporal statistics (UiKit `page/dashboard`) | FR-DASH-002, FR-UI-003 |
-| `Performance/_legacy_layout.html.twig` | Deprecated bridge around a 3.14 layout | FR-UI-003 |
-| `Performance/_kpis.html.twig`, `_card.html.twig`, `_bar_chart.html.twig`, `_heatmap.html.twig` | Slot-based partials (KPI tiles, cards, inline SVG charts) | FR-DASH-003, FR-UI-003 |
-| `components/Filters.html.twig` | UX Filters template (deprecated) | FR-TWIG-002 |
-| `components/Statistics.html.twig` | UX Statistics template | FR-TWIG-002 |
-| `components/Charts.html.twig` | UX Charts template | FR-TWIG-002 |
-| `components/RoutesTable.html.twig` | UX RoutesTable template | FR-TWIG-002 |
+| `Performance/_kpis.html.twig` | KPI tiles outside the dashboard scaffold (slot-based partial) | FR-DASH-003, FR-UI-003 |
+| `Performance/_card.html.twig` | Dashboard card through the theme slots | FR-DASH-003, FR-UI-003 |
+| `Performance/_bar_chart.html.twig` | Server-rendered inline SVG bar chart (CSP-safe) | FR-DASH-003, FR-UI-003 |
+| `Performance/_heatmap.html.twig` | Server-rendered inline SVG access heatmap (CSP-safe) | FR-DASH-003, FR-UI-003 |
 | `Collector/performance.html.twig` | Web Profiler panel | FR-PROF-001 |
 | `Notification/email_alert.html.twig` | Email alert HTML | FR-NOTIF-002 |
 | `Notification/email_alert.txt.twig` | Email alert text | FR-NOTIF-002 |
@@ -152,10 +145,10 @@ This file proves that **every production source artifact** under `src/` is refer
 
 | Category | Files | Mapped |
 | --- | ---: | ---: |
-| PHP classes (`src/**/*.php`) | 93 | 93 |
-| Symfony config (`src/Resources/config/`) | 3 | 3 |
+| PHP classes (`src/**/*.php`) | 89 | 89 |
+| Symfony config (`src/Resources/config/`) | 2 | 2 |
 | Translations (`src/Resources/translations/`) | 12 | 12 |
-| Twig views (`src/Resources/views/`) | 17 | 17 |
-| **Total production files (`git ls-files src`)** | **125** | **125** |
+| Twig views (`src/Resources/views/`) | 12 | 12 |
+| **Total production files (`git ls-files src`)** | **115** | **115** |
 
-Audit: `git ls-files src | wc -l` → **125**.
+Audit: `git ls-files src | wc -l` → **115**.
