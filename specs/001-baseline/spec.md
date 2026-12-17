@@ -159,7 +159,7 @@ As a maintainer, I create/sync schema, diagnose table health, rebuild aggregates
 
 ### Notifications
 
-- **FR-NOTIF-001**: `NotificationService`, `NotificationChannelInterface`, `PerformanceAlert`, and `NotificationChannelsPass` MUST dispatch alerts to tagged channels.
+- **FR-NOTIF-001**: `NotificationService`, `RouteMetricsNotificationChannelInterface`, `PerformanceAlert`, and `NotificationChannelsPass` MUST dispatch alerts to tagged channels; since 4.0 `NotificationChannelInterface` is removed and `RemovedNotificationChannelPass` refuses channels still written for it at container build.
 - **FR-NOTIF-002**: `EmailNotificationChannel` MUST render HTML/text templates for alert emails.
 - **FR-NOTIF-003**: `WebhookNotificationChannel` MUST POST JSON payloads suitable for Slack/Teams/generic webhooks.
 
@@ -167,7 +167,7 @@ As a maintainer, I create/sync schema, diagnose table health, rebuild aggregates
 
 - **FR-TWIG-001**: `ArrayExtension` and `IconExtension` MUST supply dashboard helper functions/filters.
 - **FR-TWIG-003**: `TwigPathsPass` MUST register the `@NowoPerformanceBundle` namespace so application overrides under `templates/bundles/NowoPerformanceBundle/` win over bundle views (REQ-TWIG-001).
-- **FR-TWIG-002**: Optional Symfony UX Twig Components (`ChartsComponent`, `FiltersComponent`, `RoutesTableComponent`, `StatisticsComponent`) keep rendering through the slot-based partials; deprecated since 3.15 (removed in 4.0).
+- **FR-TWIG-002**: The optional Symfony UX Twig Components (`ChartsComponent`, `FiltersComponent`, `RoutesTableComponent`, `StatisticsComponent`) were deprecated in 3.15 and removed in 4.0; the pages render through the slot-based partials.
 - **FR-UI-003**: Dashboard pages MUST follow the UiKit page contract (REQ-UI-003): scaffolds `page/list` / `page/dashboard` / `page/show`, view models from `PerformancePageFactory`, canonical `web_ui.*` keys, UiKit confirm `<dialog>`, no CDN / inline script; documented in `docs/TEMPLATES.md`.
 
 ### CLI
@@ -191,7 +191,7 @@ As a maintainer, I create/sync schema, diagnose table health, rebuild aggregates
 
 ## Success Criteria
 
-- **SC-001**: 100% of production files in `src/` mapped in [`code-inventory.md`](code-inventory.md) (**125/125**, `git ls-files src`).
+- **SC-001**: 100% of production files in `src/` mapped in [`code-inventory.md`](code-inventory.md) (**115/115**, `git ls-files src`).
 - **SC-002**: Configuration keys in `docs/CONFIGURATION.md` match `Configuration.php`.
 - **SC-003**: PHPUnit and PHPStan pass in CI (`composer qa`).
 - **SC-004**: Dashboard exports produce valid CSV/JSON for filtered datasets.

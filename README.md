@@ -296,7 +296,6 @@ Listed metrics (request time, query counts, status code ratios, etc.) in the UI 
 - [Installation](docs/INSTALLATION.md)
 - [Configuration](docs/CONFIGURATION.md)
 - [Usage](docs/USAGE.md)
-- [Architecture: ports, events, standard Symfony and DDD hosts](docs/ARCHITECTURE.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](docs/CHANGELOG.md)
@@ -310,6 +309,7 @@ Listed metrics (request time, query counts, status code ratios, etc.) in the UI 
 
 ### Additional documentation
 
+- [Architecture: ports, events, standard Symfony and DDD hosts](docs/ARCHITECTURE.md)
 - [GitHub Actions CI requirements](docs/GITHUB_CI.md)
 - [PSR evaluation (REQ-CS-007)](docs/PSR.md)
 - [Demo with FrankenPHP (development and production)](docs/DEMO-FRANKENPHP.md)
