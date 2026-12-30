@@ -120,6 +120,7 @@ class QueryTrackingConnectionSubscriber implements EventSubscriberInterface
         } else {
             // If reflection failed, reset the tracking flag to try again next request
             // This handles cases where the connection isn't ready yet
+            // @igor-ignore - Per-worker "driver wrapped" flag, one key per configured connection; no request data.
             unset($this->trackedConnections[$connectionKey]);
         }
     }

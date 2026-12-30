@@ -60,6 +60,7 @@ class QueryLogger
         ++$this->queryCount;
         // @igor-ignore - Event subscriber clears request/runtime bridges; not cross-request leak.
         $this->totalQueryTime += ((float) hrtime(true) - $this->queryStartTimes[$queryId]) / 1e9;
+        // @igor-ignore - Only releases the start time of the finished query; the class is not registered as a service.
         unset($this->queryStartTimes[$queryId]);
     }
 
