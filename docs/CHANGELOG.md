@@ -874,7 +874,7 @@ Allows nowo-tech/ui-kit-bundle 2.x (^1.4 || ^2.2) so hosts can move to UiKit 2.2
 ### Changed
 
 - **Performance** – `recordMetricsSync()` persists `RouteData` and `RouteDataRecord` in a single Doctrine `flush()` (was two).
-- **Performance** – Statistics cache invalidation bumps a generation counter instead of calling `deleteItem()` on every write ([`PerformanceCacheService`](src/Service/PerformanceCacheService.php)).
+- **Performance** – Statistics cache invalidation bumps a generation counter instead of calling `deleteItem()` on every write ([`PerformanceCacheService`](../src/Service/PerformanceCacheService.php)).
 - **Performance** – Query IDs in `QueryTrackingMiddleware` use a lightweight counter instead of `md5()` + `uniqid()` per query.
 - **Performance** – Removed unused `QueryLogger` wiring and redundant middleware reset from `PerformanceMetricsSubscriber` (reset remains in `QueryTrackingConnectionSubscriber`).
 - **Performance** – `QueryTrackingConnectionSubscriber` applies middleware once per request (removed `usleep` retry loop).
@@ -906,7 +906,7 @@ Allows nowo-tech/ui-kit-bundle 2.x (^1.4 || ^2.2) so hosts can move to UiKit 2.2
 
 ### Changed
 
-- **Dashboard security** – Default `dashboard.roles` is now `['ROLE_ADMIN']` instead of `[]`. Set `roles: []` explicitly to restore unrestricted access (e.g. local dev). See [CONFIGURATION.md](CONFIGURATION.md#dashboardroles).
+- **Dashboard security** – Default `dashboard.roles` is now `['ROLE_ADMIN']` instead of `[]`. Set `roles: []` explicitly to restore unrestricted access (e.g. local dev). See [CONFIGURATION.md](CONFIGURATION.md#security).
 - **Translations** – YAML structure normalized for `de`, `fr`, `it`, `nl`, and `pt` locales (keys unchanged).
 - **Demos** – `composer.lock` and generated `reference.php` refreshed.
 
