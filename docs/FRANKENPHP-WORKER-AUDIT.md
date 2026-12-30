@@ -143,6 +143,8 @@ reports 0 KO / 0 WARN.
 | Finding | Verdict | Resolution |
 |---------|---------|------------|
 | `PerformanceMetricsSubscriber::$dataCollector` "mutated but not reset in reset()" (`setRecordOperation()` etc.) | False positive | The collector holds the current request's metrics only and is reset at the start of every main `kernel.request` (scenario B). `reset()` (kernel.reset) now also calls `$this->dataCollector->reset()`, covered by `PerformanceMetricsSubscriberWorkerModeTest::testResetClearsPerRequestState`. igor only accepts a property assignment inside `reset()` (impossible on the readonly property) and `@igor-ignore` does not silence this rule, so the finding is recorded with its reason in `igor-baseline.json` (`igor.json` `baseline`). |
+| `QueryTrackingConnectionSubscriber::$trackedConnections`, `unset()` (igor-php 0.14, 2026-12-30) | False positive | Per-worker "driver wrapped" flag with one key per configured connection; it holds no request data. Inline `@igor-ignore` with its reason. |
+| `QueryLogger::$queryStartTimes`, `unset()` (igor-php 0.14, 2026-12-30) | False positive | The line only releases the start time of the finished query; the class is not registered as a service and the bundle does not use it. Inline `@igor-ignore` with its reason. |
 
 ## Kept-alive test (REQ-RUNTIME-002)
 
