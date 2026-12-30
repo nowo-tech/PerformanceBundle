@@ -30,7 +30,7 @@ Not committed; pick up only if they serve real traffic:
 - Optional **Redis/Memcached** cache backend (today: Symfony cache pool)
 - **Database partitioning** for very high-volume `access_record` tables
 - **Batch flush** of in-request metrics to cut I/O
-- Richer distributed tracing / APM export (beyond Sentry/Beacon pairing in the host app)
+- Richer distributed tracing / APM export (beyond error-tracker pairing in the host app)
 
 ## Non-goals
 
