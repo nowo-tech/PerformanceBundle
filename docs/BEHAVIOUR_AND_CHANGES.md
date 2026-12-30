@@ -7,6 +7,14 @@ This document explains specific behavioural decisions and notable changes in the
 ## Table of contents
 
 1. [VarDumper (`dump` / `dd`) behaviour in `NowoPerformanceBundle::boot()`](#vardumper-dump--dd-behaviour-in-nowoperformancebundleboot)
+   - [Summary](#summary)
+   - [Where it happens](#where-it-happens)
+   - [Behaviour by context](#behaviour-by-context)
+   - [Rationale](#rationale)
+   - [Impact on bundle functionality](#impact-on-bundle-functionality)
+   - [FrankenPHP and other non-standard web environments](#frankenphp-and-other-non-standard-web-environments)
+   - [Before vs after (for this change)](#before-vs-after-for-this-change)
+   - [References](#references)
 
 ---
 

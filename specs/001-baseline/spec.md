@@ -104,6 +104,7 @@ As a maintainer, I create/sync schema, diagnose table health, rebuild aggregates
 - **FR-CFG-001**: `Configuration` MUST define tracking toggles (`enabled`, `environments`, `connection`, `table_name`, `track_queries`, `track_request_time`, `track_sub_requests`, `ignore_routes`, `track_status_codes`, `async`, `sampling_rate`, `query_tracking_threshold`, access records, cache, thresholds, dashboard, notifications, review/delete features, and CSS framework).
 - **FR-CFG-002**: `PerformanceExtension` MUST load YAML configs, register compiler passes, and expose `%nowo_performance.*%` parameters.
 - **FR-DI-001**: `services.yaml`, `routes.yaml`, and optional `services_twig_component.yaml` MUST wire subscribers, services, controllers, forms, and notification channels.
+- **FR-ARCH-001** (4.0, REQ-ARCH-001): the extension points MUST be bundle ports: `RouteDataWriterInterface` (default `RouteDataWriter`) writes a route row by id through a fresh private entity manager and MUST NOT flush the application manager; `RemovedNotificationChannelPass` MUST refuse at container build a channel still written for the removed `NotificationChannelInterface`.
 
 ### Metrics collection
 
