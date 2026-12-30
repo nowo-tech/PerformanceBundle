@@ -11,6 +11,7 @@ time (REQ-RUNTIME-003). It applies to FrankenPHP worker mode with the kernel not
 - [The metrics write unit](#the-metrics-write-unit)
 - [Conflict answer of the dashboard](#conflict-answer-of-the-dashboard)
 - [Host options](#host-options)
+- [Merging existing duplicates](#merging-existing-duplicates)
 - [Entity managers](#entity-managers)
 - [Tests and CI](#tests-and-ci)
 - [Accepted residual risk](#accepted-residual-risk)
